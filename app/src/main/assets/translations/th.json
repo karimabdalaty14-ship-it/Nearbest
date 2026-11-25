@@ -1,0 +1,21 @@
+{
+  "_meta": { "code": "th", "name": "ไทย", "rtl": false },
+  "app_name": "Nearbest",
+  "verified_local_badge": "รีวิวท้องถิ่นที่ยืนยันแล้ว",
+  "home_welcome_title": "ยินดีต้อนรับสู่ Nearbest",
+  "home_welcome_subtitle": "ค้นหาและเปรียบเทียบแบรนด์และร้านค้าใกล้คุณจากรีวิวของผู้ซื้อจริงที่ยืนยันแล้ว",
+  "home_card_search_title": "ค้นหาสถานที่",
+  "home_card_add_title": "เพิ่มร้านของฉัน",
+  "nav_home": "หน้าแรก",
+  "nav_explore": "สำรวจ",
+  "nav_compare": "เปรียบเทียบ",
+  "nav_pricing": "ราคา",
+  "nav_owner": "เจ้าของ",
+  "nav_admin": "ผู้ดูแล",
+  "nav_assistant": "ผู้ช่วย AI",
+  "sign_in_google": "เข้าสู่ระบบด้วย Google",
+  "use_my_location": "ใช้ตำแหน่งของฉัน",
+  "no_reviews_yet": "ยังไม่มีรีวิว",
+  "verified_badge": "ยืนยันแล้ว",
+  "sponsored_badge": "ผู้สนับสนุน"
+}

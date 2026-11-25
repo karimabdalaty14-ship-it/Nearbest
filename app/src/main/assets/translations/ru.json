@@ -1,0 +1,21 @@
+{
+  "_meta": { "code": "ru", "name": "Русский", "rtl": false },
+  "app_name": "Nearbest",
+  "verified_local_badge": "Проверенные местные отзывы",
+  "home_welcome_title": "Добро пожаловать в Nearbest",
+  "home_welcome_subtitle": "Находите и сравнивайте лучшие бренды и магазины рядом с вами по отзывам реальных покупателей.",
+  "home_card_search_title": "Найти место",
+  "home_card_add_title": "Добавить место",
+  "nav_home": "Главная",
+  "nav_explore": "Обзор",
+  "nav_compare": "Сравнение",
+  "nav_pricing": "Тарифы",
+  "nav_owner": "Владелец",
+  "nav_admin": "Админ",
+  "nav_assistant": "ИИ-гид",
+  "sign_in_google": "Войти через Google",
+  "use_my_location": "Моё местоположение",
+  "no_reviews_yet": "Отзывов пока нет",
+  "verified_badge": "Проверено",
+  "sponsored_badge": "Реклама"
+}

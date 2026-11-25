@@ -1,0 +1,21 @@
+{
+  "_meta": { "code": "vi", "name": "Tiếng Việt", "rtl": false },
+  "app_name": "Nearbest",
+  "verified_local_badge": "Đánh giá địa phương đã xác minh",
+  "home_welcome_title": "Chào mừng đến với Nearbest",
+  "home_welcome_subtitle": "Tìm và so sánh các thương hiệu, cửa hàng tốt nhất gần bạn dựa trên đánh giá từ người mua thật.",
+  "home_card_search_title": "Tìm địa điểm",
+  "home_card_add_title": "Thêm địa điểm của tôi",
+  "nav_home": "Trang chủ",
+  "nav_explore": "Khám phá",
+  "nav_compare": "So sánh",
+  "nav_pricing": "Bảng giá",
+  "nav_owner": "Chủ shop",
+  "nav_admin": "Quản trị",
+  "nav_assistant": "Trợ lý AI",
+  "sign_in_google": "Đăng nhập bằng Google",
+  "use_my_location": "Dùng vị trí của tôi",
+  "no_reviews_yet": "Chưa có đánh giá nào",
+  "verified_badge": "Đã xác minh",
+  "sponsored_badge": "Được tài trợ"
+}

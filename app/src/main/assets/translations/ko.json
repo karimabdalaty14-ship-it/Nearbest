@@ -1,0 +1,21 @@
+{
+  "_meta": { "code": "ko", "name": "한국어", "rtl": false },
+  "app_name": "Nearbest",
+  "verified_local_badge": "인증된 로컬 리뷰",
+  "home_welcome_title": "Nearbest에 오신 것을 환영합니다",
+  "home_welcome_subtitle": "실제 구매자의 인증 리뷰를 통해 가까운 최고의 브랜드와 매장을 찾고 비교하세요.",
+  "home_card_search_title": "장소 찾기",
+  "home_card_add_title": "내 매장 추가",
+  "nav_home": "홈",
+  "nav_explore": "탐색",
+  "nav_compare": "비교",
+  "nav_pricing": "요금",
+  "nav_owner": "사장님",
+  "nav_admin": "관리자",
+  "nav_assistant": "AI 도우미",
+  "sign_in_google": "Google로 로그인",
+  "use_my_location": "내 위치 사용",
+  "no_reviews_yet": "아직 리뷰가 없습니다",
+  "verified_badge": "인증됨",
+  "sponsored_badge": "광고"
+}

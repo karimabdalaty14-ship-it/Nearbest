@@ -1,0 +1,21 @@
+{
+  "_meta": { "code": "fa", "name": "فارسی", "rtl": true },
+  "app_name": "Nearbest",
+  "verified_local_badge": "نظرات محلی تاییدشده",
+  "home_welcome_title": "به Nearbest خوش آمدید",
+  "home_welcome_subtitle": "بهترین برندها و فروشگاه‌های نزدیک خود را بر اساس نظرات تاییدشده خریداران واقعی پیدا و مقایسه کنید.",
+  "home_card_search_title": "جستجوی مکان",
+  "home_card_add_title": "افزودن مکان من",
+  "nav_home": "خانه",
+  "nav_explore": "کاوش",
+  "nav_compare": "مقایسه",
+  "nav_pricing": "تعرفه‌ها",
+  "nav_owner": "مالک",
+  "nav_admin": "مدیریت",
+  "nav_assistant": "دستیار هوش مصنوعی",
+  "sign_in_google": "ورود با گوگل",
+  "use_my_location": "استفاده از موقعیت من",
+  "no_reviews_yet": "هنوز نظری ثبت نشده است",
+  "verified_badge": "تاییدشده",
+  "sponsored_badge": "حمایت‌شده"
+}

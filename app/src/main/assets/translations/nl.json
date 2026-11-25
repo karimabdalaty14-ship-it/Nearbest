@@ -1,0 +1,21 @@
+{
+  "_meta": { "code": "nl", "name": "Nederlands", "rtl": false },
+  "app_name": "Nearbest",
+  "verified_local_badge": "Geverifieerde lokale reviews",
+  "home_welcome_title": "Welkom bij Nearbest",
+  "home_welcome_subtitle": "Ontdek en vergelijk de beste merken en lokale winkels bij jou in de buurt met echte koperreviews.",
+  "home_card_search_title": "Zoek een plek",
+  "home_card_add_title": "Mijn plek toevoegen",
+  "nav_home": "Home",
+  "nav_explore": "Ontdek",
+  "nav_compare": "Vergelijk",
+  "nav_pricing": "Prijzen",
+  "nav_owner": "Eigenaar",
+  "nav_admin": "Beheer",
+  "nav_assistant": "AI-hulp",
+  "sign_in_google": "Inloggen met Google",
+  "use_my_location": "Gebruik mijn locatie",
+  "no_reviews_yet": "Nog geen beoordelingen",
+  "verified_badge": "Geverifieerd",
+  "sponsored_badge": "Gesponsord"
+}

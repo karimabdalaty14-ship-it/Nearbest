@@ -1,0 +1,21 @@
+{
+  "_meta": { "code": "bn", "name": "বাংলা", "rtl": false },
+  "app_name": "Nearbest",
+  "verified_local_badge": "যাচাইকৃত স্থানীয় রিভিউ",
+  "home_welcome_title": "Nearbest-এ স্বাগতম",
+  "home_welcome_subtitle": "আসল ক্রেতাদের যাচাইকৃত রিভিউয়ের মাধ্যমে আপনার কাছাকাছি সেরা ব্র্যান্ড ও দোকান খুঁজুন এবং তুলনা করুন।",
+  "home_card_search_title": "জায়গা খুঁজুন",
+  "home_card_add_title": "আমার জায়গা যোগ করুন",
+  "nav_home": "হোম",
+  "nav_explore": "খুঁজুন",
+  "nav_compare": "তুলনা",
+  "nav_pricing": "মূল্য",
+  "nav_owner": "মালিক",
+  "nav_admin": "অ্যাডমিন",
+  "nav_assistant": "AI সহায়ক",
+  "sign_in_google": "Google দিয়ে সাইন ইন করুন",
+  "use_my_location": "আমার অবস্থান ব্যবহার করুন",
+  "no_reviews_yet": "এখনও কোনো রিভিউ নেই",
+  "verified_badge": "যাচাইকৃত",
+  "sponsored_badge": "স্পনসর্ড"
+}

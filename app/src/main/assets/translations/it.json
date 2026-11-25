@@ -1,0 +1,21 @@
+{
+  "_meta": { "code": "it", "name": "Italiano", "rtl": false },
+  "app_name": "Nearbest",
+  "verified_local_badge": "Recensioni locali verificate",
+  "home_welcome_title": "Benvenuto su Nearbest",
+  "home_welcome_subtitle": "Scopri i migliori negozi e brand locali vicino a te grazie a recensioni verificate.",
+  "home_card_search_title": "Cerca un posto",
+  "home_card_add_title": "Aggiungi il mio posto",
+  "nav_home": "Home",
+  "nav_explore": "Esplora",
+  "nav_compare": "Confronta",
+  "nav_pricing": "Prezzi",
+  "nav_owner": "Titolare",
+  "nav_admin": "Admin",
+  "nav_assistant": "Assistente",
+  "sign_in_google": "Accedi con Google",
+  "use_my_location": "Usa la mia posizione",
+  "no_reviews_yet": "Nessuna recensione ancora",
+  "verified_badge": "Verificato",
+  "sponsored_badge": "Sponsorizzato"
+}

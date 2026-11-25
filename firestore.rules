@@ -1,0 +1,400 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 0. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 1. Core Primitives & Bootstrapped Admin
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (request.auth.token.email == 'karimabdalaty2009@gmail.com' &&
+         request.auth.token.email_verified == true)
+      );
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    // 2. Admins Registry
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && (request.auth.uid == adminId || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // 3. Private User Profiles (/users/{userId})
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 160)) &&
+             data.preferredLang is string && data.preferredLang.size() >= 2 && data.preferredLang.size() <= 10 &&
+             (!('savedLocation' in data) || (data.savedLocation is string && data.savedLocation.size() <= 200)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId} {
+      allow get, list: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'preferredLang', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'email', 'preferredLang', 'savedLocation', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming());
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       (request.auth.uid == userId || isAdmin()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'preferredLang', 'savedLocation', 'updatedAt']);
+      allow delete: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+    }
+
+    // 4. Places (/places/{placeId})
+    function isValidPlace(data) {
+      return data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 &&
+             data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+             (!('description' in data) || (data.description is string && data.description.size() <= 400)) &&
+             data.countryCode is string && data.countryCode.size() >= 2 && data.countryCode.size() <= 5 &&
+             data.phoneCode is string && data.phoneCode.size() >= 1 && data.phoneCode.size() <= 8 &&
+             data.businessPhone is string && data.businessPhone.size() >= 4 && data.businessPhone.size() <= 30 &&
+             (!('village' in data) || (data.village is string && data.village.size() <= 100)) &&
+             (!('city' in data) || (data.city is string && data.city.size() <= 100)) &&
+             (!('district' in data) || (data.district is string && data.district.size() <= 100)) &&
+             (!('governorate' in data) || (data.governorate is string && data.governorate.size() <= 100)) &&
+             data.country is string && data.country.size() >= 2 && data.country.size() <= 100 &&
+             (!('latitude' in data) || data.latitude is number) &&
+             (!('longitude' in data) || data.longitude is number) &&
+             (!('logoUri' in data) || (data.logoUri is string && data.logoUri.size() <= 1000)) &&
+             (!('photoUris' in data) || (data.photoUris is list && data.photoUris.size() <= 5 && (data.photoUris.size() == 0 || data.photoUris[0] is string))) &&
+             data.status in ['active', 'suspended'] &&
+             data.sponsored is bool &&
+             data.verifiedBadge is bool &&
+             data.verifiedCount is int && data.verifiedCount >= 0 &&
+             data.ratingSum is number && data.ratingSum >= 0 &&
+             data.recommendCount is int && data.recommendCount >= 0 &&
+             data.opinionCount is int && data.opinionCount >= 0 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    match /places/{placeId} {
+      allow get, list: if isSignedIn() && (
+        resource.data.status == 'active' ||
+        resource.data.ownerId == request.auth.uid ||
+        isAdmin()
+      );
+
+      allow create: if isSignedIn() &&
+                       isValidId(placeId) &&
+                       incoming().ownerId == request.auth.uid &&
+                       incoming().status == 'active' &&
+                       incoming().sponsored == false &&
+                       incoming().verifiedBadge == false &&
+                       incoming().verifiedCount == 0 &&
+                       incoming().ratingSum == 0 &&
+                       incoming().recommendCount == 0 &&
+                       incoming().opinionCount == 0 &&
+                       incoming().keys().hasAll([
+                         'ownerId', 'name', 'category', 'countryCode', 'phoneCode', 'businessPhone',
+                         'country', 'status', 'sponsored', 'verifiedBadge', 'verifiedCount',
+                         'ratingSum', 'recommendCount', 'opinionCount', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'ownerId', 'name', 'category', 'description', 'countryCode', 'phoneCode',
+                         'businessPhone', 'village', 'city', 'district', 'governorate', 'country',
+                         'latitude', 'longitude', 'logoUri', 'photoUris', 'status', 'sponsored',
+                         'verifiedBadge', 'verifiedCount', 'ratingSum', 'recommendCount',
+                         'opinionCount', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidPlace(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(placeId) &&
+                       isValidPlace(incoming()) &&
+                       incoming().ownerId == existing().ownerId &&
+                       incoming().createdAt == existing().createdAt && (
+                         isAdmin() ||
+                         // Owner profile edit (cannot modify scores, badges, or status)
+                         (
+                           existing().ownerId == request.auth.uid &&
+                           incoming().status == existing().status &&
+                           incoming().verifiedBadge == existing().verifiedBadge &&
+                           incoming().verifiedCount == existing().verifiedCount &&
+                           incoming().ratingSum == existing().ratingSum &&
+                           incoming().recommendCount == existing().recommendCount &&
+                           incoming().opinionCount == existing().opinionCount &&
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'name', 'category', 'description', 'countryCode', 'phoneCode',
+                             'businessPhone', 'village', 'city', 'district', 'governorate',
+                             'country', 'latitude', 'longitude', 'logoUri', 'photoUris',
+                             'sponsored', 'updatedAt'
+                           ])
+                         ) ||
+                         // Atomic verified review counter increment (+1 review, +1..10 rating, +0..1 recommend)
+                         (
+                           existing().status == 'active' &&
+                           incoming().verifiedCount == existing().verifiedCount + 1 &&
+                           incoming().ratingSum >= existing().ratingSum + 1 &&
+                           incoming().ratingSum <= existing().ratingSum + 10 &&
+                           incoming().recommendCount >= existing().recommendCount &&
+                           incoming().recommendCount <= existing().recommendCount + 1 &&
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'verifiedCount', 'ratingSum', 'recommendCount', 'updatedAt'
+                           ])
+                         ) ||
+                         // Atomic public opinion counter increment (+1)
+                         (
+                           existing().status == 'active' &&
+                           incoming().opinionCount == existing().opinionCount + 1 &&
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'opinionCount', 'updatedAt'
+                           ])
+                         )
+                       );
+
+      allow delete: if isAdmin() && isValidId(placeId);
+
+      // 4a. Reviews Subcollection (/places/{placeId}/reviews/{reviewId})
+      function isValidReview(data) {
+        return data.placeId is string && data.placeId.size() >= 1 && data.placeId.size() <= 128 &&
+               data.authorId is string && data.authorId.size() >= 1 && data.authorId.size() <= 128 &&
+               data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 100 &&
+               data.kind in ['verified', 'opinion'] &&
+               data.rating is int && (
+                 (data.kind == 'verified' && data.rating >= 1 && data.rating <= 10) ||
+                 (data.kind == 'opinion' && data.rating == 0)
+               ) &&
+               data.recommends is bool &&
+               data.comment is string && data.comment.size() >= 3 && data.comment.size() <= 1000 &&
+               (!('invoiceKey' in data) || isValidId(data.invoiceKey)) &&
+               data.deviceFingerprint is string && data.deviceFingerprint.size() >= 1 && data.deviceFingerprint.size() <= 128 &&
+               data.suspiciousFlag is bool &&
+               (!('ownerReply' in data) || (data.ownerReply is string && data.ownerReply.size() <= 600)) &&
+               (!('ownerRepliedAt' in data) || isValidTimestamp(data.ownerRepliedAt)) &&
+               data.status in ['published', 'flagged', 'removed'] &&
+               isValidTimestamp(data.createdAt) &&
+               isValidTimestamp(data.updatedAt);
+      }
+
+      match /reviews/{reviewId} {
+        allow get, list: if isSignedIn() && (
+          resource.data.status == 'published' ||
+          resource.data.authorId == request.auth.uid ||
+          isAdmin()
+        );
+
+        allow create: if isSignedIn() &&
+                         isValidId(placeId) &&
+                         isValidId(reviewId) &&
+                         incoming().placeId == placeId &&
+                         incoming().authorId == request.auth.uid &&
+                         incoming().status == 'published' &&
+                         incoming().keys().hasAll([
+                           'placeId', 'authorId', 'authorName', 'kind', 'rating', 'recommends',
+                           'comment', 'deviceFingerprint', 'suspiciousFlag', 'status', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'placeId', 'authorId', 'authorName', 'kind', 'rating', 'recommends',
+                           'comment', 'invoiceKey', 'deviceFingerprint', 'suspiciousFlag',
+                           'status', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidReview(incoming()) &&
+                         exists(/databases/$(database)/documents/places/$(placeId)) &&
+                         (
+                           incoming().kind == 'opinion' ||
+                           (
+                             'invoiceKey' in incoming() &&
+                             isValidId(incoming().invoiceKey) &&
+                             existsAfter(/databases/$(database)/documents/places/$(placeId)/used_invoices/$(incoming().invoiceKey))
+                           )
+                         );
+
+        // Owners CANNOT edit or delete reviews — only reply publicly. Admins can moderate status.
+        allow update: if isSignedIn() &&
+                         isValidId(placeId) &&
+                         isValidId(reviewId) &&
+                         isValidReview(incoming()) &&
+                         incoming().placeId == existing().placeId &&
+                         incoming().authorId == existing().authorId &&
+                         incoming().kind == existing().kind &&
+                         incoming().rating == existing().rating &&
+                         incoming().recommends == existing().recommends &&
+                         incoming().comment == existing().comment &&
+                         incoming().createdAt == existing().createdAt && (
+                           (
+                             isAdmin() &&
+                             incoming().diff(existing()).affectedKeys().hasOnly(['status', 'suspiciousFlag', 'updatedAt'])
+                           ) ||
+                           (
+                             get(/databases/$(database)/documents/places/$(placeId)).data.ownerId == request.auth.uid &&
+                             incoming().status == existing().status &&
+                             incoming().diff(existing()).affectedKeys().hasOnly(['ownerReply', 'ownerRepliedAt', 'updatedAt'])
+                           )
+                         );
+
+        allow delete: if isAdmin() && isValidId(placeId) && isValidId(reviewId);
+      }
+
+      // 4b. Single-Use Invoice Claims (/places/{placeId}/used_invoices/{invoiceKey})
+      match /used_invoices/{invoiceKey} {
+        allow get: if isSignedIn() && isValidId(placeId) && isValidId(invoiceKey);
+        allow list: if isAdmin();
+        allow create: if isSignedIn() &&
+                         isValidId(placeId) &&
+                         isValidId(invoiceKey) &&
+                         incoming().placeId == placeId &&
+                         incoming().usedBy == request.auth.uid &&
+                         incoming().reviewId is string && incoming().reviewId.size() >= 1 && incoming().reviewId.size() <= 128 &&
+                         incoming().keys().hasAll(['placeId', 'usedBy', 'reviewId', 'createdAt']) &&
+                         incoming().keys().hasOnly(['placeId', 'usedBy', 'reviewId', 'createdAt']) &&
+                         isValidTimestamp(incoming().createdAt);
+        allow update, delete: if isAdmin();
+      }
+
+      // 4c. Owner-Issued One-Time Review Tokens (/places/{placeId}/review_tokens/{tokenId})
+      match /review_tokens/{tokenId} {
+        allow get: if isSignedIn() && isValidId(placeId) && isValidId(tokenId);
+        allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+        allow create: if isSignedIn() &&
+                         isValidId(placeId) &&
+                         isValidId(tokenId) &&
+                         incoming().placeId == placeId &&
+                         incoming().ownerId == request.auth.uid &&
+                         incoming().code is string && incoming().code.size() >= 4 && incoming().code.size() <= 64 &&
+                         incoming().status == 'issued' &&
+                         incoming().keys().hasAll(['placeId', 'ownerId', 'code', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['placeId', 'ownerId', 'code', 'status', 'createdAt', 'updatedAt']) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         get(/databases/$(database)/documents/places/$(placeId)).data.ownerId == request.auth.uid;
+        allow update: if isSignedIn() &&
+                         isValidId(placeId) &&
+                         isValidId(tokenId) &&
+                         existing().status == 'issued' &&
+                         incoming().status == 'redeemed' &&
+                         incoming().redeemedBy == request.auth.uid &&
+                         incoming().placeId == existing().placeId &&
+                         incoming().ownerId == existing().ownerId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'redeemedBy', 'updatedAt']);
+        allow delete: if isAdmin();
+      }
+    }
+
+    // 5. Abuse Reports (/reports/{reportId})
+    function isValidReport(data) {
+      return data.reporterId is string && data.reporterId.size() >= 1 && data.reporterId.size() <= 128 &&
+             data.placeId is string && data.placeId.size() >= 1 && data.placeId.size() <= 128 &&
+             data.reviewId is string && data.reviewId.size() >= 1 && data.reviewId.size() <= 128 &&
+             data.reason is string && data.reason.size() >= 3 && data.reason.size() <= 500 &&
+             data.status in ['open', 'resolved', 'dismissed'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    match /reports/{reportId} {
+      allow get, list: if isSignedIn() && (resource.data.reporterId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() &&
+                       isValidId(reportId) &&
+                       incoming().reporterId == request.auth.uid &&
+                       incoming().status == 'open' &&
+                       incoming().keys().hasAll(['reporterId', 'placeId', 'reviewId', 'reason', 'status', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['reporterId', 'placeId', 'reviewId', 'reason', 'status', 'createdAt', 'updatedAt']) &&
+                       isValidReport(incoming());
+      allow update: if isAdmin() &&
+                       isValidId(reportId) &&
+                       isValidReport(incoming()) &&
+                       incoming().reporterId == existing().reporterId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isAdmin();
+    }
+
+    // 6. Business Subscriptions (/subscriptions/{subscriptionId})
+    function isValidSubscription(data) {
+      return data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 &&
+             data.placeId is string && data.placeId.size() >= 1 && data.placeId.size() <= 128 &&
+             data.planTier in ['monthly', 'monthly_sponsored', 'annual_sponsored'] &&
+             data.businessSize in ['small', 'medium', 'large'] &&
+             data.countryCode is string && data.countryCode.size() >= 2 && data.countryCode.size() <= 5 &&
+             data.currency is string && data.currency.size() >= 3 && data.currency.size() <= 5 &&
+             data.amountLocal is number && data.amountLocal >= 0 &&
+             data.billingPhone is string && data.billingPhone.size() >= 4 && data.billingPhone.size() <= 30 &&
+             data.paymentProvider in ['merchant_of_record', 'paymob_vodafone_cash', 'paymob_fawry'] &&
+             data.sponsored is bool &&
+             data.firstMonthFreeApplied is bool &&
+             data.status in ['active', 'cancelled'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    match /subscriptions/{subscriptionId} {
+      allow get, list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() &&
+                       isValidId(subscriptionId) &&
+                       incoming().ownerId == request.auth.uid &&
+                       incoming().status == 'active' &&
+                       incoming().keys().hasAll([
+                         'ownerId', 'placeId', 'planTier', 'businessSize', 'countryCode', 'currency',
+                         'amountLocal', 'billingPhone', 'paymentProvider', 'sponsored',
+                         'firstMonthFreeApplied', 'status', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'ownerId', 'placeId', 'planTier', 'businessSize', 'countryCode', 'currency',
+                         'amountLocal', 'billingPhone', 'paymentProvider', 'sponsored',
+                         'firstMonthFreeApplied', 'status', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidSubscription(incoming()) &&
+                       get(/databases/$(database)/documents/places/$(incoming().placeId)).data.ownerId == request.auth.uid;
+      allow update: if isSignedIn() &&
+                       isValidId(subscriptionId) &&
+                       isValidSubscription(incoming()) &&
+                       incoming().ownerId == existing().ownerId &&
+                       incoming().createdAt == existing().createdAt && (
+                         isAdmin() ||
+                         (
+                           existing().ownerId == request.auth.uid &&
+                           existing().status == 'active' &&
+                           incoming().status == 'cancelled' &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+                         )
+                       );
+      allow delete: if isAdmin();
+    }
+
+    // 7. Admin-Managed Live Configuration (/app_config/{configId})
+    match /app_config/{configId} {
+      allow get, list: if isSignedIn() && (resource.data.published == true || isAdmin());
+      allow create, update, delete: if isAdmin() &&
+                                       isValidId(configId) &&
+                                       incoming().published is bool &&
+                                       isValidTimestamp(incoming().updatedAt);
+    }
+  }
+}

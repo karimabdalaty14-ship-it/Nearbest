@@ -1,0 +1,21 @@
+{
+  "_meta": { "code": "zh", "name": "中文", "rtl": false },
+  "app_name": "Nearbest",
+  "verified_local_badge": "本地真实认证评价",
+  "home_welcome_title": "欢迎来到 Nearbest",
+  "home_welcome_subtitle": "基于真实买家的认证评价，发现并对比您附近最值得信赖的品牌和店铺。",
+  "home_card_search_title": "查找地点",
+  "home_card_add_title": "添加我的店铺",
+  "nav_home": "首页",
+  "nav_explore": "探索",
+  "nav_compare": "对比",
+  "nav_pricing": "价格",
+  "nav_owner": "商家",
+  "nav_admin": "管理",
+  "nav_assistant": "AI 助手",
+  "sign_in_google": "使用 Google 登录",
+  "use_my_location": "使用我的位置",
+  "no_reviews_yet": "暂无评价",
+  "verified_badge": "已认证",
+  "sponsored_badge": "推广"
+}

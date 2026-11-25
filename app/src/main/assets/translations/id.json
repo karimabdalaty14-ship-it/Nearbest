@@ -1,0 +1,21 @@
+{
+  "_meta": { "code": "id", "name": "Bahasa Indonesia", "rtl": false },
+  "app_name": "Nearbest",
+  "verified_local_badge": "Ulasan Lokal Terverifikasi",
+  "home_welcome_title": "Selamat datang di Nearbest",
+  "home_welcome_subtitle": "Temukan dan bandingkan merek serta toko lokal terbaik di sekitar Anda berdasarkan ulasan pembeli asli.",
+  "home_card_search_title": "Cari Tempat",
+  "home_card_add_title": "Tambah Tempat Saya",
+  "nav_home": "Beranda",
+  "nav_explore": "Jelajah",
+  "nav_compare": "Bandingkan",
+  "nav_pricing": "Harga",
+  "nav_owner": "Pemilik",
+  "nav_admin": "Admin",
+  "nav_assistant": "Asisten AI",
+  "sign_in_google": "Masuk dengan Google",
+  "use_my_location": "Gunakan Lokasi Saya",
+  "no_reviews_yet": "Belum ada ulasan",
+  "verified_badge": "Terverifikasi",
+  "sponsored_badge": "Bersponsor"
+}

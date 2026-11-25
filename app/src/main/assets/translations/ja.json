@@ -1,0 +1,21 @@
+{
+  "_meta": { "code": "ja", "name": "日本語", "rtl": false },
+  "app_name": "Nearbest",
+  "verified_local_badge": "認証済みローカルレビュー",
+  "home_welcome_title": "Nearbest へようこそ",
+  "home_welcome_subtitle": "実際の購入者による認証済みレビューで、近くの信頼できるブランドやお店を見つけて比較できます。",
+  "home_card_search_title": "場所を探す",
+  "home_card_add_title": "お店を追加する",
+  "nav_home": "ホーム",
+  "nav_explore": "探す",
+  "nav_compare": "比較",
+  "nav_pricing": "料金",
+  "nav_owner": "オーナー",
+  "nav_admin": "管理",
+  "nav_assistant": "AI案内",
+  "sign_in_google": "Google でログイン",
+  "use_my_location": "現在地を使う",
+  "no_reviews_yet": "まだレビューがありません",
+  "verified_badge": "認証済み",
+  "sponsored_badge": "スポンサー"
+}

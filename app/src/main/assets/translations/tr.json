@@ -1,0 +1,21 @@
+{
+  "_meta": { "code": "tr", "name": "Türkçe", "rtl": false },
+  "app_name": "Nearbest",
+  "verified_local_badge": "Doğrulanmış Yerel Yorumlar",
+  "home_welcome_title": "Nearbest'e Hoş Geldiniz",
+  "home_welcome_subtitle": "Gerçek alıcıların doğrulanmış yorumlarıyla yakınınızdaki en iyi markaları ve mağazaları keşfedip karşılaştırın.",
+  "home_card_search_title": "Bir Yer Bul",
+  "home_card_add_title": "Yerimi Ekle",
+  "nav_home": "Ana Sayfa",
+  "nav_explore": "Keşfet",
+  "nav_compare": "Karşılaştır",
+  "nav_pricing": "Fiyatlar",
+  "nav_owner": "Sahip",
+  "nav_admin": "Yönetim",
+  "nav_assistant": "AI Asistan",
+  "sign_in_google": "Google ile Giriş Yap",
+  "use_my_location": "Konumumu Kullan",
+  "no_reviews_yet": "Henüz yorum yok",
+  "verified_badge": "Doğrulanmış",
+  "sponsored_badge": "Sponsorlu"
+}

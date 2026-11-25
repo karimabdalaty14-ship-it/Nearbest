@@ -1,0 +1,21 @@
+{
+  "_meta": { "code": "hi", "name": "हिन्दी", "rtl": false },
+  "app_name": "Nearbest",
+  "verified_local_badge": "सत्यापित स्थानीय समीक्षाएँ",
+  "home_welcome_title": "Nearbest में आपका स्वागत है",
+  "home_welcome_subtitle": "असली खरीदारों की सत्यापित समीक्षाओं के आधार पर अपने पास के सर्वश्रेष्ठ ब्रांड और दुकानें खोजें और तुलना करें।",
+  "home_card_search_title": "जगह खोजें",
+  "home_card_add_title": "मेरा स्थान जोड़ें",
+  "nav_home": "होम",
+  "nav_explore": "खोजें",
+  "nav_compare": "तुलना",
+  "nav_pricing": "प्लान",
+  "nav_owner": "मालिक",
+  "nav_admin": "एडमिन",
+  "nav_assistant": "AI मदद",
+  "sign_in_google": "Google से साइन इन करें",
+  "use_my_location": "मेरा स्थान उपयोग करें",
+  "no_reviews_yet": "अभी तक कोई समीक्षा नहीं",
+  "verified_badge": "सत्यापित",
+  "sponsored_badge": "प्रायोजित"
+}

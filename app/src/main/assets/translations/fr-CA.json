@@ -1,0 +1,21 @@
+{
+  "_meta": { "code": "fr-CA", "name": "Français (Canada)", "rtl": false },
+  "app_name": "Nearbest",
+  "verified_local_badge": "Avis locaux vérifiés",
+  "home_welcome_title": "Bienvenue sur Nearbest",
+  "home_welcome_subtitle": "Découvrez les meilleurs commerces locaux près de chez vous selon de vrais acheteurs.",
+  "home_card_search_title": "Chercher un endroit",
+  "home_card_add_title": "Ajouter mon commerce",
+  "nav_home": "Accueil",
+  "nav_explore": "Explorer",
+  "nav_compare": "Comparer",
+  "nav_pricing": "Forfaits",
+  "nav_owner": "Propriétaire",
+  "nav_admin": "Admin",
+  "nav_assistant": "Assistant",
+  "sign_in_google": "Connexion avec Google",
+  "use_my_location": "Utiliser ma position",
+  "no_reviews_yet": "Aucun avis encore",
+  "verified_badge": "Vérifié",
+  "sponsored_badge": "Commandité"
+}

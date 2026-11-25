@@ -1,0 +1,200 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account preferences and profile isolated per authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "User email address (private)." },
+        "preferredLang": { "type": "string", "description": "ISO language code." },
+        "savedLocation": { "type": "string", "description": "Optional user-saved location label." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "displayName", "preferredLang", "createdAt", "updatedAt"]
+    },
+    "Place": {
+      "title": "Place",
+      "description": "A local brand, store, or business listed on Nearbest.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "phoneCode": { "type": "string" },
+        "businessPhone": { "type": "string" },
+        "village": { "type": "string" },
+        "city": { "type": "string" },
+        "district": { "type": "string" },
+        "governorate": { "type": "string" },
+        "country": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "logoUri": { "type": "string" },
+        "photoUris": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "sponsored": { "type": "boolean" },
+        "verifiedBadge": { "type": "boolean" },
+        "verifiedCount": { "type": "integer" },
+        "ratingSum": { "type": "number" },
+        "recommendCount": { "type": "integer" },
+        "opinionCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "name", "category", "countryCode", "phoneCode", "businessPhone",
+        "country", "status", "sponsored", "verifiedBadge", "verifiedCount",
+        "ratingSum", "recommendCount", "opinionCount", "createdAt", "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified buyer review or unverified public opinion for a place.",
+      "type": "object",
+      "properties": {
+        "placeId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "kind": { "type": "string", "enum": ["verified", "opinion"] },
+        "rating": { "type": "integer" },
+        "recommends": { "type": "boolean" },
+        "comment": { "type": "string" },
+        "invoiceKey": { "type": "string" },
+        "deviceFingerprint": { "type": "string" },
+        "suspiciousFlag": { "type": "boolean" },
+        "ownerReply": { "type": "string" },
+        "ownerRepliedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["published", "flagged", "removed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "placeId", "authorId", "authorName", "kind", "rating", "recommends",
+        "comment", "deviceFingerprint", "suspiciousFlag", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "UsedInvoice": {
+      "title": "UsedInvoice",
+      "description": "Single-use invoice or QR token claim guaranteeing one official review per purchase.",
+      "type": "object",
+      "properties": {
+        "placeId": { "type": "string" },
+        "usedBy": { "type": "string" },
+        "reviewId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["placeId", "usedBy", "reviewId", "createdAt"]
+    },
+    "ReviewToken": {
+      "title": "ReviewToken",
+      "description": "One-time review token issued by a business owner to a real customer.",
+      "type": "object",
+      "properties": {
+        "placeId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "code": { "type": "string" },
+        "status": { "type": "string", "enum": ["issued", "redeemed"] },
+        "redeemedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["placeId", "ownerId", "code", "status", "createdAt", "updatedAt"]
+    },
+    "AbuseReport": {
+      "title": "AbuseReport",
+      "description": "Abuse or spam report filed by an owner or user against a review.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "placeId": { "type": "string" },
+        "reviewId": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "placeId", "reviewId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Business subscription plan with PPP local pricing.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "placeId": { "type": "string" },
+        "planTier": { "type": "string", "enum": ["monthly", "monthly_sponsored", "annual_sponsored"] },
+        "businessSize": { "type": "string", "enum": ["small", "medium", "large"] },
+        "countryCode": { "type": "string" },
+        "currency": { "type": "string" },
+        "amountLocal": { "type": "number" },
+        "billingPhone": { "type": "string" },
+        "paymentProvider": { "type": "string", "enum": ["merchant_of_record", "paymob_vodafone_cash", "paymob_fawry"] },
+        "sponsored": { "type": "boolean" },
+        "firstMonthFreeApplied": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "placeId", "planTier", "businessSize", "countryCode", "currency",
+        "amountLocal", "billingPhone", "paymentProvider", "sponsored",
+        "firstMonthFreeApplied", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Admin-managed live configuration (categories, feature flags, PPP countries, translations).",
+      "type": "object",
+      "properties": {
+        "published": { "type": "boolean" },
+        "firstMonthFree": { "type": "boolean" },
+        "bayesianM": { "type": "integer" },
+        "bayesianC": { "type": "number" },
+        "categories": { "type": "array" },
+        "countryPricing": { "type": "array" },
+        "translationOverrides": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["published", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User-private profile and preferences."
+    },
+    "/places/{placeId}": {
+      "schema": { "$ref": "#/entities/Place" },
+      "description": "Publicly discoverable brands and local stores."
+    },
+    "/places/{placeId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified purchase reviews and public opinions."
+    },
+    "/places/{placeId}/used_invoices/{invoiceKey}": {
+      "schema": { "$ref": "#/entities/UsedInvoice" },
+      "description": "Single-use invoice claims."
+    },
+    "/places/{placeId}/review_tokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/ReviewToken" },
+      "description": "One-time owner-issued review tokens."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/AbuseReport" },
+      "description": "Abuse reports against reviews."
+    },
+    "/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "Business subscription records."
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Dynamic admin-managed app settings."
+    }
+  }
+}

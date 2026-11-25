@@ -1,0 +1,6 @@
+{
+  "name": "Nearbest",
+  "description": "منصة Nearbest لاكتشاف وتقييم ومقارنة العلامات التجارية والمحلات القريبة بتقييمات مشترين موثّقة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

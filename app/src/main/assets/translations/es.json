@@ -1,0 +1,21 @@
+{
+  "_meta": { "code": "es", "name": "Español", "rtl": false },
+  "app_name": "Nearbest",
+  "verified_local_badge": "Reseñas locales verificadas",
+  "home_welcome_title": "Bienvenido a Nearbest",
+  "home_welcome_subtitle": "Encuentra las mejores marcas y tiendas locales con reseñas verificadas de compradores reales.",
+  "home_card_search_title": "Buscar un lugar",
+  "home_card_add_title": "Agregar mi negocio",
+  "nav_home": "Inicio",
+  "nav_explore": "Explorar",
+  "nav_compare": "Comparar",
+  "nav_pricing": "Precios",
+  "nav_owner": "Dueño",
+  "nav_admin": "Admin",
+  "nav_assistant": "Asistente",
+  "sign_in_google": "Iniciar sesión con Google",
+  "use_my_location": "Usar mi ubicación",
+  "no_reviews_yet": "Aún no hay reseñas",
+  "verified_badge": "Verificado",
+  "sponsored_badge": "Patrocinado"
+}
